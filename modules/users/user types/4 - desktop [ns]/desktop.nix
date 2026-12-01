@@ -75,11 +75,11 @@
         obs-studio
         vlc
         wl-clipboard
-        zotero
         mermaid-cli
         graphviz
         plantuml
         qdirstat
+        # zotero # Insecure firefox dependency
       ])
       ++ (with pkgs-unstable; [
         ])
