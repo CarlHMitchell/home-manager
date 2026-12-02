@@ -16,6 +16,7 @@
       tailscale
       mediaplayer
       mediaplayer-rpi-4b-mediaplayer
+      wireless
     ];
 
     networking = {
