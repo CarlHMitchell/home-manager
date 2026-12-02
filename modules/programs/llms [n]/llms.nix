@@ -8,6 +8,8 @@
     config,
     ...
   }: {
+    imports = [self.modules.homeManager.claude];
+
     home.packages = with pkgs; [
       claude-code
       claude-monitor

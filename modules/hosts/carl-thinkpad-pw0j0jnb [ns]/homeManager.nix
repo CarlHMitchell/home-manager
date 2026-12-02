@@ -15,6 +15,7 @@
       hister
       memory-pressure
       work-profile
+      claude
     ];
 
     home.file.".ssh/authorized_keys".text =
