@@ -5,6 +5,7 @@
     imports = with inputs.self.modules.nixos;
       [
         system-minimal
+        pkgs-channels
         home-manager
         secrets
       ]
@@ -19,6 +20,7 @@
     imports = with inputs.self.modules.systemManager;
       [
         system-minimal
+        pkgs-channels
       ]
       ++ (with inputs.self.modules.generic; [
         systemConstants

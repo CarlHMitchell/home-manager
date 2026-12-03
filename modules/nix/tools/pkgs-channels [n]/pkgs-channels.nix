@@ -9,4 +9,26 @@
       config.allowUnfree = true;
     };
   };
+
+  flake.modules.nixos.pkgs-channels = {pkgs, ...}: {
+    nixpkgs.overlays = [
+      (final: _prev: {
+        unstable = import inputs.nixpkgs-unstable {
+          inherit (final) config;
+          system = pkgs.stdenv.hostPlatform.system;
+        };
+      })
+    ];
+  };
+
+  flake.modules.systemManager.pkgs-channels = {...}: {
+    nixpkgs.overlays = [
+      (_final: prev: {
+        unstable = import inputs.nixpkgs-unstable {
+          config.allowUnfree = true;
+          system = prev.stdenv.hostPlatform.system;
+        };
+      })
+    ];
+  };
 }
