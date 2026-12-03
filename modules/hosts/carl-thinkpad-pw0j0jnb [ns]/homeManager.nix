@@ -16,6 +16,7 @@
       memory-pressure
       work-profile
       claude
+      ssh
     ];
 
     home.file.".ssh/authorized_keys".text =

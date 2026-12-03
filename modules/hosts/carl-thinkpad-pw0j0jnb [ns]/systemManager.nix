@@ -4,6 +4,7 @@
       system-desktop
       carl-user
       memory-pressure
+      ssh
     ];
 
     # userborn (run by system-manager on every boot) disables users missing from
