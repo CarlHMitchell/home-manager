@@ -7,6 +7,34 @@
   }: {
     programs.zellij = {
       enable = true;
+      # The native window (`zellij terminal`) dlopens Wayland/X11/EGL/Vulkan, which the nix
+      # binary can't find on a non-NixOS host. Provide them from nixpkgs (mesa = software/GPU
+      # drivers from nix; the host's NVIDIA driver can't be mixed into a nix-glibc process).
+      package = let
+        gfxLibs = lib.makeLibraryPath [
+          pkgs.wayland
+          pkgs.libxkbcommon
+          pkgs.libGL
+          pkgs.vulkan-loader
+          pkgs.libx11
+          pkgs.libxcursor
+          pkgs.libxi
+          pkgs.libxrandr
+          pkgs.mesa
+        ];
+      in
+        pkgs.symlinkJoin {
+          name = "zellij-wrapped";
+          inherit (pkgs.zellij) version meta;
+          paths = [pkgs.zellij];
+          nativeBuildInputs = [pkgs.makeWrapper];
+          postBuild = ''
+            wrapProgram $out/bin/zellij \
+              --prefix LD_LIBRARY_PATH : ${gfxLibs} \
+              --set-default __EGL_VENDOR_LIBRARY_DIRS ${pkgs.mesa}/share/glvnd/egl_vendor.d \
+              --set-default VK_ICD_FILENAMES ${pkgs.mesa}/share/vulkan/icd.d/lvp_icd.x86_64.json
+          '';
+        };
       enableBashIntegration = true;
       enableFishIntegration = true;
       enableZshIntegration = true;
