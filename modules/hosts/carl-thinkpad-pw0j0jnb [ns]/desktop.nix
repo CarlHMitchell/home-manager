@@ -15,6 +15,17 @@
       battery.turnOffDisplay.idleTimeout = "never";
     };
 
+    # Plasma 5.27's kbuildsycoca5 (Ubuntu's KF5) never finishes parsing the
+    # shared-mime-info 2.5.1 freedesktop.org.xml that nixpkgs 26.11 puts in
+    # ~/.nix-profile/share/mime (Ubuntu ships 2.4). startplasma-wayland rebuilds
+    # the service cache at login because ~/.nix-profile/share is in
+    # XDG_DATA_DIRS, so it spins at 100% CPU and the session stays black.
+    # Keep Nix's mime database out of the profile; Plasma uses Ubuntu's.
+    xdg.mime.enable = false;
+    home.extraProfileCommands = lib.mkAfter ''
+      rm -rf $out/share/mime
+    '';
+
     # Populate the desktop file cache on login so Plasma can find app icons.
     programs.bash.profileExtra = lib.mkAfter ''
       rm -rf ${config.home.homeDirectory}/.local/share/applications/home-manager
