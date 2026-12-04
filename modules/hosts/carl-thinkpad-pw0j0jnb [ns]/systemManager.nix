@@ -5,6 +5,7 @@
       carl-user
       memory-pressure
       ssh
+      aarch64-emulation
     ];
 
     # userborn (run by system-manager on every boot) disables users missing from
