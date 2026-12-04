@@ -79,7 +79,7 @@
             [[ -z "''${_title}" ]]               && return 1
             [[ -z "''${KONSOLE_DBUS_SERVICE}" ]] && return 1
             [[ -z "''${KONSOLE_DBUS_SESSION}" ]] && return 1
-            qdbus >/dev/null "''${KONSOLE_DBUS_SERVICE}" "''${KONSOLE_DBUS_SESSION}" setTabTitleFormat "''${_type}" "''${_title}"
+            qdbus6 >/dev/null "''${KONSOLE_DBUS_SERVICE}" "''${KONSOLE_DBUS_SESSION}" setTabTitleFormat "''${_type}" "''${_title}"
         }
         set-konsole-tab-title ()
         {

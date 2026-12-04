@@ -414,9 +414,9 @@
           khotkeysrc.Data_2_4Triggers0.Key = "Ctrl+W";
           khotkeysrc.Data_2_4Triggers0.Type = "SHORTCUT";
           khotkeysrc.Data_2_4Triggers0.Uuid = "{609a2720-2936-4798-9d0b-c637ed40a563}";
-          khotkeysrc.Data_2_5.Comment = "By pressing Alt+Ctrl+W a D-Bus call will be performed that will show the minicli. You can use any kind of D-Bus call, just like using the command line 'qdbus' tool.";
+          khotkeysrc.Data_2_5.Comment = "By pressing Alt+Ctrl+W a D-Bus call will be performed that will show the minicli. You can use any kind of D-Bus call, just like using the command line 'qdbus6' tool.";
           khotkeysrc.Data_2_5.Enabled = false;
-          khotkeysrc.Data_2_5.Name = "Perform D-Bus call 'qdbus org.kde.krunner /App display'";
+          khotkeysrc.Data_2_5.Name = "Perform D-Bus call 'qdbus6 org.kde.krunner /App display'";
           khotkeysrc.Data_2_5.Type = "SIMPLE_ACTION_DATA";
           khotkeysrc.Data_2_5Actions.ActionsCount = 1;
           khotkeysrc.Data_2_5Actions0.Arguments = "";
