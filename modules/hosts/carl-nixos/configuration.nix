@@ -22,6 +22,7 @@
       hister
       tailscale
       appimage
+      backups-carl-nixos
     ];
 
     networking.hostName = "carl-nixos";

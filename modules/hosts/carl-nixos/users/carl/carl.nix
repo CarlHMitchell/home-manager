@@ -19,6 +19,12 @@
           mode = "600";
           file = "${self.inputs.secrets}/example_secret.age";
         };
+        age.secrets."carl_nixos_borg" = {
+          owner = "carl";
+          group = "users";
+          mode = "600";
+          file = "${self.inputs.secrets}/carl_nixos_borg.age";
+        };
       };
       homeManager."carl@carl-nixos" = {
         config,

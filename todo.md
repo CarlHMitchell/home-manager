@@ -6,11 +6,7 @@ Set up VFIO GPU passthrough for VM.
 
 Set up Wine, Bottles, VM, etc.
 
-## Set up BTRBak
-
-Likewise Backblaze
-
-## Figure out how to tell which modules get used in which outputs (repl?)
+## Set up backups
 
 ## Set up Impermanence, ramdisks
 
@@ -21,10 +17,6 @@ Set up impermanence for / & /home
 tmpfs for /home
 
 tmpfs for /
-
-## Dendritic refactor
-
-Still some old organization, essentially everything in `modules/home/` should be in `modules/programs/`, `modules/services/`, or `modules/system/settings/`
 
 ## Iosevka font
 
@@ -48,7 +40,7 @@ Had to remove `browser` from `system-desktop` default. Might want to restructure
 
 ## rpi-4b-mediaplayer
 
-NAS mount isn't working.
+Final setup, mostly.
 
 ## local LLMs
 

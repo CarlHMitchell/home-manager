@@ -13,4 +13,5 @@ in {
   "thinkpad_ssh_key.age".publicKeys = [carl-thinkpad-pw0j0jnb];
   "openrouter_api_key.age".publicKeys = [carl-carl-nixos carl-nixos];
   "home_wifi.age".publicKeys = [rpi-4b-mediaplayer carl-rpi-4b-mediaplayer carl-carl-nixos carl-nixos];
+  "carl_nixos_borg.age".publicKeys = [carl-nixos carl-carl-nixos];
 }
