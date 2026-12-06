@@ -37,5 +37,7 @@
       warn-dirty = false
       keep-outputs = true
     '';
+
+    console.keyMap = "colemak";
   };
 }
