@@ -1,6 +1,7 @@
 {...}: {
   flake.modules.nixos.backups-carl-nixos = {
   config,
+  lib,
   pkgs,
   ...
   }: {
@@ -19,7 +20,8 @@
       basicBorgJob = name: {
         encryption.mode = "repokey";
         encryption.passCommand= "${pkgs.coreutils}/bin/cat ${config.age.secrets.carl_nixos_borg.path}";
-        environment.BORG_RSH = "ssh -i /home/carl/.ssh/id_ed25519 -o StrictHostKeyChecking=accept-new";
+        # Keepalives stop NAT/StorageBox from dropping the long-running upload
+        environment.BORG_RSH = "ssh -i /home/carl/.ssh/id_ed25519 -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=10 -o ServerAliveCountMax=30";
         extraCreateArgs = "--verbose --stats --checkpoint-interval 600";
         extraInitArgs = "--make-parent-dirs";
         repo = "ssh://u740268@u740268.your-storagebox.de:23/./carl-nixos/${name}";
@@ -38,5 +40,15 @@
         };
       };
     };
+
+    # Retry dropped connections; checkpoints (every 10 min) let borg resume
+    systemd.services = lib.mapAttrs' (name: _:
+      lib.nameValuePair "borgbackup-job-${name}" {
+        serviceConfig = {
+          Restart = "on-failure";
+          RestartSec = "60";
+        };
+        startLimitIntervalSec = 0;
+      }) config.services.borgbackup.jobs;
   };
 }
