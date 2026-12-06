@@ -46,6 +46,11 @@
       };
     };
 
+    programs.plasma.configFile = {
+      kdeglobals.General.TerminalApplication="${pkgs.zellij.outPath}/bin/zellij terminal";
+      kdeglobals.General.TerminalService="dev.zellij.Zellij.desktop";
+    };
+
     # Default layout (mirrors the built-in one) plus swap layouts for deterministic pane placement:
     #   2 panes: left | right
     #   3 panes: left | (right top / right bottom)
