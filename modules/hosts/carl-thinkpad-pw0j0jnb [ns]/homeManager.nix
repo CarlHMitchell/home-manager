@@ -17,6 +17,7 @@
       work-profile
       claude
       ssh
+      libreoffice
     ];
 
     home.file.".ssh/authorized_keys".text =
