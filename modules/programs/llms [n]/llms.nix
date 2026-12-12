@@ -8,7 +8,11 @@
     config,
     ...
   }: {
-    imports = [self.modules.homeManager.claude];
+    imports = with self.modules.homeManager; [
+      claude
+      pi
+      local-llm
+    ];
 
     home.packages = with pkgs; [
       claude-code

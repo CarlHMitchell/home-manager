@@ -10,7 +10,7 @@
       nixos.carl-personal = {config, ...}: {
         users.users.carl = {
           description = "Carl Mitchell";
-          extraGroups = ["networkmanager" "dialout" "plugdev" "docker" "audio"];
+          extraGroups = ["networkmanager" "dialout" "plugdev" "docker" "audio" "render" "video"];
           openssh.authorizedKeys.keys = config.systemConstants.sshAuthorizedKeys;
         };
         age.secrets."example_secret" = {
