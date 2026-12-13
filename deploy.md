@@ -7,7 +7,8 @@ roll back automatically if the target can't confirm the new generation.
 
 | Piece | Location |
 | --- | --- |
-| deploy-rs flake input, `flake.deploy.nodes` option, `lib.mkDeployNode` helper | `modules/nix/tools/deploy-rs [N]/flake-parts.nix` |
+| deploy-rs flake input, `.#deploy-rs` CLI package | `modules/nix/tools/deploy-rs [N]/flake-parts.nix` |
+| `flake.deploy.nodes` option, `lib.mkDeployNode` helper | `modules/nix/tools/deploy-rs [N]/deploy-rs.nix` |
 | One node per target | `modules/hosts/<host>/deploy.nix` |
 | QEMU/binfmt so x86_64 can build aarch64 | `modules/system/settings/aarch64-emulation [NS]/` |
 
@@ -54,11 +55,12 @@ host = the NixOS config name (Tailscale MagicDNS), `remoteBuild = false`.
 ## Deploy
 
 ```sh
-# Deploy one host
-nix run github:serokell/deploy-rs -- .#rpi-4b-mediaplayer --skip-checks
-
-# Same, using the version pinned in flake.lock
+# Deploy one host (this repo's `.#deploy-rs` = the CLI pinned in flake.lock, the same
+# input that generates the activation scripts, so CLI and activation always match)
 nix run .#deploy-rs -- .#rpi-4b-mediaplayer --skip-checks
+
+# Unpinned CLI from GitHub; works, but its version may drift from the activation scripts
+nix run github:serokell/deploy-rs -- .#rpi-4b-mediaplayer --skip-checks
 
 # Deploy every node
 nix run .#deploy-rs -- . --skip-checks
