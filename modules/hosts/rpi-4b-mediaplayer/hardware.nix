@@ -2,13 +2,13 @@
   flake.modules.nixos.rpi-4b-mediaplayer-hardware = {
     modulesPath,
     lib,
+    pkgs,
     ...
   }: {
     # Provides the SD image build (`system.build.sdImage`), the U-Boot/extlinux
     # boot loader, and the / and /boot/firmware filesystems (by label).
     imports = [
       "${modulesPath}/installer/sd-card/sd-image-aarch64.nix"
-      inputs.nixos-hardware.nixosModules.raspberry-pi-4
     ];
 
     sdImage.compressImage = true;
@@ -25,19 +25,9 @@
         powerOnBoot = true;
       };
       enableAllFirmware = true;
-      raspberry-pi = {
-        configtxt.settings = {
-          all = {
-            dtparam = [
-              "audio=on"
-            ];
-          };
-        };
-        "4" = {
-          bluetooth.enable = true;
-          fkms-3d.enable = true;
-        };
-      };
     };
+
+    # Mainline (cached) kernel; HDMI audio comes from the vc4 KMS driver.
+    boot.kernelPackages = pkgs.linuxPackages;
   };
 }

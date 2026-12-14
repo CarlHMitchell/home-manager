@@ -3,6 +3,10 @@
 Build on an x86_64 machine, copy the closure to the target over SSH, activate it, and
 roll back automatically if the target can't confirm the new generation.
 
+## Deploy without activation
+
+export NIXPKGS_ALLOW_UNFREE=1; nix run .#deploy-rs -- .#rpi-4b-mediaplayer --boot -- --impure
+
 ## How it's wired
 
 | Piece | Location |
