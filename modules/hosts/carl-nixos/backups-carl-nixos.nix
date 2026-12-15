@@ -38,6 +38,14 @@
           paths = "/home/carl/home/Pictures";
           exclude = map (x: paths + "/" + x) common-excludes;
         };
+        home-carl-books = basicBorgJob "backups/home-carl-books" // rec {
+          paths = "/home/carl/home/Books";
+          exclude = map (x: paths + "/" + x) common-excludes;
+        };
+        home-carl-documents = basicBorgJob "backups/home-carl-Documents" // rec {
+          paths = "/home/carl/home/Documents";
+          exclude = map (x: paths + "/" + x) common-excludes;
+        };
       };
     };
 
