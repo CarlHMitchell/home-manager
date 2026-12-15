@@ -2,7 +2,6 @@ let
   genericPackages = {pkgs, ...}: {
     environment.systemPackages = with pkgs; [
       git
-      zellij
       home-manager
     ];
   };
