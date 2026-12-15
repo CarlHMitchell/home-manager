@@ -11,6 +11,7 @@
       pay-respects
       nix-output-monitor
       jujutsu
+      browser
     ];
   };
 }
