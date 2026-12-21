@@ -23,7 +23,18 @@
         enableFishIntegration = true;
       };
 
-      atuin.enable = true;
+      atuin = {
+        enable = true;
+        settings = {
+          sync.mode = "off";
+          daemon ={
+            enabled = true;
+            autostart = true;
+          };
+          enter_accept = true;
+          search_mode = "daemon-fuzzy";
+        };
+      };
 
       zoxide = {
         enableBashIntegration = true;
