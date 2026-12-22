@@ -18,6 +18,7 @@
       claude
       ssh
       libreoffice
+      zotero
     ];
 
     home.file.".ssh/authorized_keys".text =

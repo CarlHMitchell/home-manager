@@ -46,6 +46,7 @@
           personal-profile
           tailscale-systray
           kate
+          zotero
         ];
 
         personal = {
