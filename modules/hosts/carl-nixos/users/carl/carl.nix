@@ -47,6 +47,7 @@
           tailscale-systray
           kate
           zotero
+          threeDimensionalPrinting
         ];
 
         personal = {
